@@ -10,7 +10,7 @@ public class ClaimDTO {
     private String ssn;
     private String status;
     private LocalDate incident_date;
-    private String type;
+    private String incidenttype;
     private String broker_name;
     private String insured;
     private String insurer;
@@ -23,8 +23,8 @@ public class ClaimDTO {
     private String jurisdiction;
     private String jurisdiction_claim_number;
     private String body_part;
-    private String org1;
-    private String org2;
+    private String org1_code;
+    private String org2_code;
     private LocalDate add_date;
 	public String getClaim() {
 		return claim;
@@ -68,11 +68,11 @@ public class ClaimDTO {
 	public void setIncident_date(LocalDate incident_date) {
 		this.incident_date = incident_date;
 	}
-	public String getType() {
-		return type;
+	public String getincidenttype() {
+		return incidenttype;
 	}
-	public void setType(String type) {
-		this.type = type;
+	public void setincidenttype(String incidenttype) {
+		this.incidenttype = incidenttype;
 	}
 	public String getBroker_name() {
 		return broker_name;
@@ -146,17 +146,17 @@ public class ClaimDTO {
 	public void setBody_part(String body_part) {
 		this.body_part = body_part;
 	}
-	public String getOrg1() {
-		return org1;
+	public String getOrg1_code() {
+		return org1_code;
 	}
-	public void setOrg1(String org1) {
-		this.org1 = org1;
+	public void setOrg1_code(String org1_code) {
+		this.org1_code = org1_code;
 	}
-	public String getOrg2() {
-		return org2;
+	public String getOrg2_code() {
+		return org2_code;
 	}
-	public void setOrg2(String org2) {
-		this.org2= org2;
+	public void setOrg2_code(String org2_code) {
+		this.org2_code= org2_code;
 	}
 	public LocalDate getAdd_date() {
 		return add_date;
@@ -165,5 +165,5 @@ public class ClaimDTO {
 		this.add_date = add_date;
 	}
 
-    // 👉 Generate Getters & Setters (or use Lombok if you prefer)
+    
 }

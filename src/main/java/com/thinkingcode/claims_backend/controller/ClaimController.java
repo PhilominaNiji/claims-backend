@@ -73,7 +73,7 @@ public class ClaimController {
                      "ao.adjusting_office_desc AS adjusting_office, " +
                      "ca.claimant_name AS claimant, ca.ssn AS ssn, " +
                      "cs.claimant_status_desc AS status, cl.incident_date AS incident_date, " +
-                     "cl.incident_type_code AS type, mp.carrier_client AS broker_name, " +
+                     "cl.incident_desc AS incidenttype, mp.carrier_client AS broker_name, " +
                      "ca.entity_name AS insured, uw.underwriter_name AS insurer, " +
                      "ex.examiner_desc AS examiner, ca.supervisor1_code AS supervisor, " +
                      "ca.accepted AS accepted, ca.denied AS denied, cl.claim_closed_date AS closed, " +
@@ -85,9 +85,9 @@ public class ClaimController {
                      "LEFT JOIN claimant ca ON ca.claim_id = cl.claim_id " +
                      "LEFT JOIN adjusting_office ao ON ao.adjusting_office_code = cl.adjusting_office_code " +
                      "LEFT JOIN claimant_status cs ON cs.claimant_status_code = ca.claimant_status_code " +
-                     "LEFT JOIN policy_details pd ON pd.policy_details_id = cl.claim_id " +
-                     "LEFT JOIN master_policy mp ON mp.master_policy_id = pd.master_policy_id " +
-                     "LEFT JOIN underwriter uw ON uw.underwriter_id = mp.underwriter_id " +
+                     "LEFT JOIN policy_details pd ON pd.policy_details_id = cl.master_policy_id " +
+                     "LEFT JOIN master_policy mp ON mp.master_policy_id = cl.master_policy_id " +
+                     "LEFT JOIN underwriter uw ON uw.underwriter_id = cl.underwriter_code " +
                      "LEFT JOIN examiner ex ON ex.examiner_code = cl.examiner_code " +
                      "LEFT JOIN jurisdiction j ON j.jurisdiction_code = cl.jurisdiction_code::bigint " +
                      "LEFT JOIN body_part bp ON bp.body_part_code = ca.body_part_code " +
@@ -102,7 +102,7 @@ public class ClaimController {
             dto.setSsn(rs.getString("ssn"));
             dto.setStatus(rs.getString("status"));
             dto.setIncident_date(rs.getDate("incident_date") != null ? rs.getDate("incident_date").toLocalDate() : null);
-            dto.setType(rs.getString("type"));
+            dto.setincidenttype(rs.getString("incidenttype"));
             dto.setBroker_name(rs.getString("broker_name"));
             dto.setInsured(rs.getString("insured"));
             dto.setInsurer(rs.getString("insurer"));
@@ -115,8 +115,8 @@ public class ClaimController {
             dto.setJurisdiction(rs.getString("jurisdiction"));
             dto.setJurisdiction_claim_number(rs.getString("jurisdiction_claim_number"));
             dto.setBody_part(rs.getString("body_part"));
-            dto.setOrg1(rs.getString("org1"));
-            dto.setOrg2(rs.getString("org2"));
+            dto.setOrg1_code(rs.getString("org1"));
+            dto.setOrg2_code(rs.getString("org2"));
             dto.setAdd_date(rs.getDate("add_date") != null ? rs.getDate("add_date").toLocalDate() : null);
             return dto;
         });

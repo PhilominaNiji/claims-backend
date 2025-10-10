@@ -59,8 +59,8 @@ public class Claim {
 
     @Column(name = "incident_date")
     private LocalDate incidentDate;
-    @Column(name = "incident_type_code")
-    private String type;
+    @Column(name = "incident_desc")
+    private String incidenttype;
 
     @Column(name = "broker_name")
     private String brokerName;
@@ -120,8 +120,8 @@ public class Claim {
     public LocalDate getIncidentDate() { return incidentDate; }
     public void setIncidentDate(LocalDate incidentDate) { this.incidentDate = incidentDate; }
     
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public String getincidenttypee() { return incidenttype; }
+    public void setincidenttype(String incidenttype) { this.incidenttype = incidenttype; }
 
     public String getBrokerName() { return brokerName; }
     public void setBrokerName(String brokerName) { this.brokerName = brokerName; }
